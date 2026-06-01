@@ -1,0 +1,78 @@
+---
+const response = await fetch(
+    "http://127.0.0.1:8000/api/productos"
+);
+
+const productos =
+    await response.json();
+
+const recientes =
+    productos.slice(-4);
+---
+
+<section class="bg-zinc-950 text-white py-32">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="mb-16">
+
+            <p class="text-red-500 font-bold mb-3">
+
+                RECIENTES
+
+            </p>
+
+            <h2 class="text-5xl font-black">
+
+                Productos Destacados
+
+            </h2>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            {
+
+                recientes.map(producto => (
+
+                    <div class="bg-zinc-900 rounded-3xl overflow-hidden">
+
+                        <img
+                            src={`http://127.0.0.1:8000/storage/${producto.imagen}`}
+                            class="w-full h-64 object-cover"
+                        />
+
+                        <div class="p-6">
+
+                            <h3 class="text-2xl font-black mb-4">
+
+                                {producto.nombre}
+
+                            </h3>
+
+                            <p class="text-zinc-400 mb-4">
+
+                                {producto.descripcion}
+
+                            </p>
+
+                            <p class="text-red-500 text-3xl font-black">
+
+                                ${producto.precio}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                ))
+
+            }
+
+        </div>
+
+    </div>
+
+</section>

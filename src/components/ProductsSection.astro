@@ -1,0 +1,63 @@
+---
+import SearchBar from "./react/SearchBar.jsx";
+
+let productos = [];
+
+try {
+
+    const response = await fetch(
+        "http://127.0.0.1:8000/api/productos"
+    );
+
+    const text =
+        await response.text();
+
+    console.log(text);
+
+    productos =
+        JSON.parse(text);
+
+} catch (error) {
+
+    console.log(error);
+
+}
+---
+
+<section
+    id="productos"
+    class="bg-zinc-950 text-white py-24"
+>
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="mb-16">
+
+            <p class="text-red-500 font-bold mb-3">
+
+                CATÁLOGO
+
+            </p>
+
+            <h2 class="text-5xl font-black mb-4">
+
+                Productos Destacados
+
+            </h2>
+
+            <p class="text-zinc-400 text-xl">
+
+                Equipamiento musical profesional
+
+            </p>
+
+        </div>
+
+        <SearchBar
+            productos={productos}
+            client:load
+        />
+
+    </div>
+
+</section>

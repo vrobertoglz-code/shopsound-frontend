@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+import Navbar
+from "../components/react/Navbar.jsx";
+
+import ProductsCatalog
+from "../components/react/ProductsCatalog.jsx";
+---
+
+<Layout title="Productos | ShopSound">
+
+    <Navbar client:load />
+
+    <ProductsCatalog client:load />
+
+</Layout>
