@@ -20,7 +20,7 @@ export function CartProvider({
     useEffect(() => {
 
         const carritoGuardado =
-            localStorage.getItem("shopsound-cart");
+            localStorage.getItem("itagames-cart");
 
         if (carritoGuardado) {
 
@@ -37,7 +37,7 @@ export function CartProvider({
     useEffect(() => {
 
         localStorage.setItem(
-            "shopsound-cart",
+            "itagames-cart",
             JSON.stringify(cart)
         );
 

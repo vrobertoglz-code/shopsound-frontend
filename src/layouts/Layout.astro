@@ -1,5 +1,9 @@
 ---
 import "../styles/global.css";
+import packageInfo from "../../package.json";
+
+const { title = "ItaGames" } = Astro.props;
+const currentYear = new Date().getFullYear();
 ---
 
 <!DOCTYPE html>
@@ -7,15 +11,9 @@ import "../styles/global.css";
 <html lang="es">
 
 <head>
-
     <meta charset="UTF-8" />
-
-    <meta name="viewport"
-          content="width=device-width" />
-
-    <title>
-        ShopSound
-    </title>
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
 
     <link
         rel="icon"
@@ -25,9 +23,80 @@ import "../styles/global.css";
 </head>
 
 <body>
+    <div class="site-shell">
+        <main class="page-content">
+            <slot />
+        </main>
 
-    <slot />
-
+        <footer class="site-footer">
+            <div class="footer-content">
+                <p>© {currentYear} ItaGames. Derechos reservados.</p>
+                <p class="footer-meta">
+                    <span>Versión {packageInfo.version}</span>
+                    <span aria-hidden="true">•</span>
+                    <span>by VCCA</span>
+                </p>
+            </div>
+        </footer>
+    </div>
 </body>
 
 </html>
+
+<style>
+    :global(html),
+    :global(body) {
+        min-height: 100%;
+    }
+
+    :global(body) {
+        margin: 0;
+    }
+
+    .site-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page-content {
+        flex: 1;
+    }
+
+    .site-footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: #111827;
+        color: #d1d5db;
+    }
+
+    .footer-content {
+        max-width: 1280px;
+        min-height: 72px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        box-sizing: border-box;
+        font-size: 0.875rem;
+    }
+
+    .footer-content p {
+        margin: 0;
+    }
+
+    .footer-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    @media (max-width: 640px) {
+        .footer-content {
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+    }
+</style>

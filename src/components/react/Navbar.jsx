@@ -1,32 +1,121 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useProducts } from "../../store/useProducts";
 
 export default function Navbar() {
 
-    const [categorias, setCategorias] =
-        useState([]);
-
-    const [marcas, setMarcas] =
-        useState([]);
+    const {
+        categorias,
+        marcas,
+        categoriaFiltro,
+        marcaFiltro,
+        cargarCategorias,
+        cargarMarcas,
+        setCategoriaFiltro,
+        setMarcaFiltro,
+        cargarProductos
+    } = useProducts();
 
     useEffect(() => {
+        cargarCategorias();
+        cargarMarcas();
+    }, [cargarCategorias, cargarMarcas]);
 
-        fetch(
-            "http://127.0.0.1:8000/api/categorias"
-        )
-            .then(res => res.json())
-            .then(data =>
-                setCategorias(data)
-            );
+    const buildFilterQuery = (
+        categoriaId,
+        marcaId
+    ) => {
+        let filtro = "";
 
-        fetch(
-            "http://127.0.0.1:8000/api/marcas"
-        )
-            .then(res => res.json())
-            .then(data =>
-                setMarcas(data)
-            );
+        if (categoriaId) {
+            filtro += `?categoria_id=${categoriaId}`;
+        }
 
-    }, []);
+        if (marcaId) {
+            filtro += filtro
+                ? `&marca_id=${marcaId}`
+                : `?marca_id=${marcaId}`;
+        }
+
+        return filtro;
+    };
+
+    const handleCategoriaClick = (categoriaId) => {
+        setCategoriaFiltro(categoriaId);
+
+        const filtro = buildFilterQuery(
+            categoriaId,
+            marcaFiltro
+        );
+
+        if (window.location.pathname !== "/productos") {
+            window.location.href = `/productos${filtro}`;
+            return;
+        }
+
+        cargarProductos(filtro);
+        document.querySelector("#productos")?.scrollIntoView({
+            behavior: "smooth"
+        });
+    };
+
+    const handleMarcaClick = (marcaId) => {
+        setMarcaFiltro(marcaId);
+
+        const filtro = buildFilterQuery(
+            categoriaFiltro,
+            marcaId
+        );
+
+        if (window.location.pathname !== "/productos") {
+            window.location.href = `/productos${filtro}`;
+            return;
+        }
+
+        cargarProductos(filtro);
+        document.querySelector("#productos")?.scrollIntoView({
+            behavior: "smooth"
+        });
+    };
+
+    const handleClearCategoria = () => {
+        setCategoriaFiltro("");
+
+        const filtro = buildFilterQuery(
+            "",
+            marcaFiltro
+        );
+
+        if (window.location.pathname !== "/productos") {
+            window.location.href =
+                filtro ? `/productos${filtro}` : "/productos";
+            return;
+        }
+
+        cargarProductos(filtro);
+        document.querySelector("#productos")?.scrollIntoView({
+            behavior: "smooth"
+        });
+    };
+
+    const handleClearMarca = () => {
+        setMarcaFiltro("");
+
+        const filtro = buildFilterQuery(
+            categoriaFiltro,
+            ""
+        );
+
+        if (window.location.pathname !== "/productos") {
+            window.location.href =
+                filtro ? `/productos${filtro}` : "/productos";
+            return;
+        }
+
+        cargarProductos(filtro);
+        document.querySelector("#productos")?.scrollIntoView({
+            behavior: "smooth"
+        });
+    };
 
     return (
 
@@ -43,15 +132,39 @@ export default function Navbar() {
                         className="flex items-center gap-3"
                     >
 
-                        <img
-                            src="/logo.png"
-                            alt="ShopSound"
-                            className="w-12 h-12 object-contain"
-                        />
+                        <span
+                            aria-label="ItaGames"
+                            className="relative flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-red-500 bg-zinc-950 shadow-[0_0_18px_rgba(239,68,68,0.35)]"
+                        >
+
+                            <svg
+                                viewBox="0 0 48 48"
+                                className="h-9 w-9 text-zinc-100"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M14.2 14.8h19.6c5.2 0 9.4 4.2 9.4 9.4v3.3c0 4.2-5.2 6.1-7.8 2.8l-2.8-3.5H15.4l-2.8 3.5c-2.6 3.3-7.8 1.4-7.8-2.8v-3.3c0-5.2 4.2-9.4 9.4-9.4Z"
+                                    fill="currentColor"
+                                />
+                                <path
+                                    d="M15 20.5v7M11.5 24h7"
+                                    fill="none"
+                                    stroke="#18181b"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                />
+                                <circle cx="32" cy="21.5" r="1.5" fill="#ef4444" />
+                                <circle cx="36" cy="25.5" r="1.5" fill="#ef4444" />
+                            </svg>
+
+                            <span className="absolute text-lg font-black leading-none text-red-500">
+                                I
+                            </span>
+                        </span>
 
                         <span className="text-3xl font-black">
 
-                            ShopSound
+                            ItaGames
 
                         </span>
 
@@ -91,30 +204,26 @@ export default function Navbar() {
 
                             </button>
 
-                            <div className="absolute hidden group-hover:block bg-zinc-900 border border-zinc-700 rounded-2xl mt-3 w-64 shadow-2xl overflow-hidden">
+                            <div className="absolute top-full left-0 hidden group-hover:block bg-zinc-900 border border-zinc-700 rounded-2xl w-64 shadow-2xl overflow-hidden">
 
-                                <a
-                                    href="/productos"
-                                    className="block px-5 py-3 hover:bg-zinc-800 font-bold text-red-500"
+                                <button
+                                    className="block w-full text-left px-5 py-3 hover:bg-zinc-800 font-bold text-red-500"
+                                    onClick={handleClearCategoria}
                                 >
-
                                     Todas las categorías
-
-                                </a>
+                                </button>
 
                                 {
 
                                     categorias.map(categoria => (
 
-                                        <a
+                                        <button
                                             key={categoria.id}
-                                            href={`/productos?categoria=${categoria.id}`}
-                                            className="block px-5 py-3 hover:bg-zinc-800"
+                                            className="block w-full text-left px-5 py-3 hover:bg-zinc-800"
+                                            onClick={() => handleCategoriaClick(categoria.id)}
                                         >
-
                                             {categoria.nombre}
-
-                                        </a>
+                                        </button>
 
                                     ))
 
@@ -136,30 +245,26 @@ export default function Navbar() {
 
                             </button>
 
-                            <div className="absolute hidden group-hover:block bg-zinc-900 border border-zinc-700 rounded-2xl mt-3 w-64 shadow-2xl overflow-hidden">
+                            <div className="absolute top-full left-0 hidden group-hover:block bg-zinc-900 border border-zinc-700 rounded-2xl w-64 shadow-2xl overflow-hidden">
 
-                                <a
-                                    href="/productos"
-                                    className="block px-5 py-3 hover:bg-zinc-800 font-bold text-red-500"
+                                <button
+                                    className="block w-full text-left px-5 py-3 hover:bg-zinc-800 font-bold text-red-500"
+                                    onClick={handleClearMarca}
                                 >
-
                                     Todas las marcas
-
-                                </a>
+                                </button>
 
                                 {
 
                                     marcas.map(marca => (
 
-                                        <a
+                                        <button
                                             key={marca.id}
-                                            href={`/productos?marca=${marca.id}`}
-                                            className="block px-5 py-3 hover:bg-zinc-800"
+                                            className="block w-full text-left px-5 py-3 hover:bg-zinc-800"
+                                            onClick={() => handleMarcaClick(marca.id)}
                                         >
-
                                             {marca.nombre}
-
-                                        </a>
+                                        </button>
 
                                     ))
 
@@ -170,7 +275,7 @@ export default function Navbar() {
                         </div>
 
                         <a
-                            href="#contacto"
+                            href="/contacto"
                             className="hover:text-red-500 transition"
                         >
 

@@ -1,0 +1,266 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/react/Navbar.jsx";
+
+const contactos = [
+    {
+        nombre: "Christian",
+        rol: "Ventas y asesoría",
+        telefono: "+51 999 111 222",
+        enlace: "https://wa.me/51999111222",
+        iniciales: "CH"
+    },
+    {
+        nombre: "Ángel",
+        rol: "Soporte técnico",
+        telefono: "+51 999 333 444",
+        enlace: "https://wa.me/51999333444",
+        iniciales: "AN"
+    },
+    {
+        nombre: "Roberto",
+        rol: "Atención al cliente",
+        telefono: "+51 999 555 666",
+        enlace: "https://wa.me/51999555666",
+        iniciales: "RO"
+    },
+    {
+        nombre: "Atención general",
+        rol: "Consultas y pedidos",
+        telefono: "+51 999 777 888",
+        enlace: "https://wa.me/51999777888",
+        iniciales: "IG"
+    }
+];
+---
+
+<Layout title="Contacto | ItaGames">
+    <Navbar client:load />
+
+    <main class="contact-page">
+        <section class="contact-hero">
+            <p class="eyebrow">ItaGames</p>
+            <h1>Contáctanos</h1>
+            <p class="subtitle">
+                Nuestro equipo está disponible para ayudarte con ventas,
+                soporte técnico y consultas sobre nuestros productos.
+            </p>
+        </section>
+
+        <section class="contact-grid" aria-label="Lista de contactos">
+            {contactos.map((contacto) => (
+                <article class="contact-card">
+                    <div class="avatar" aria-hidden="true">
+                        {contacto.iniciales}
+                    </div>
+
+                    <div class="contact-info">
+                        <h2>{contacto.nombre}</h2>
+                        <p class="role">{contacto.rol}</p>
+                        <a class="phone" href={`tel:${contacto.telefono.replaceAll(" ", "")}`}>
+                            {contacto.telefono}
+                        </a>
+                    </div>
+
+                    <a
+                        class="whatsapp-button"
+                        href={contacto.enlace}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Escribir por WhatsApp
+                    </a>
+                </article>
+            ))}
+        </section>
+
+        <section class="general-contact">
+            <div>
+                <p class="eyebrow">Horario de atención</p>
+                <h2>Lunes a sábado</h2>
+                <p>9:00 a. m. – 8:00 p. m.</p>
+            </div>
+            <a href="mailto:contacto@itagames.com">contacto@itagames.com</a>
+        </section>
+    </main>
+</Layout>
+
+<style>
+    .contact-page {
+        min-height: calc(100vh - 72px);
+        background:
+            radial-gradient(circle at top right, rgba(239, 68, 68, 0.12), transparent 26rem),
+            #09090b;
+        color: #fff;
+        padding: 5rem 1.5rem;
+    }
+
+    .contact-hero,
+    .contact-grid,
+    .general-contact {
+        max-width: 1120px;
+        margin-inline: auto;
+    }
+
+    .contact-hero {
+        margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+        margin: 0 0 0.75rem;
+        color: #ef4444;
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+    }
+
+    .contact-hero h1 {
+        margin: 0;
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        line-height: 0.95;
+        letter-spacing: -0.055em;
+    }
+
+    .subtitle {
+        max-width: 650px;
+        margin: 1.5rem 0 0;
+        color: #a1a1aa;
+        font-size: 1.125rem;
+        line-height: 1.7;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .contact-card {
+        display: grid;
+        grid-template-columns: 72px 1fr auto;
+        align-items: center;
+        gap: 1.25rem;
+        min-height: 150px;
+        padding: 1.25rem;
+        border: 1px solid #27272a;
+        border-radius: 1.25rem;
+        background: rgba(24, 24, 27, 0.92);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .avatar {
+        width: 72px;
+        height: 72px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: #ef4444;
+        font-size: 1.1rem;
+        font-weight: 900;
+    }
+
+    .contact-info h2 {
+        margin: 0 0 0.25rem;
+        font-size: 1.35rem;
+    }
+
+    .role {
+        margin: 0 0 0.55rem;
+        color: #a1a1aa;
+        font-size: 0.9rem;
+    }
+
+    .phone {
+        color: #fff;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .phone:hover {
+        color: #ef4444;
+    }
+
+    .whatsapp-button {
+        padding: 0.8rem 1rem;
+        border: 1px solid #ef4444;
+        border-radius: 999px;
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-align: center;
+        text-decoration: none;
+        transition: 180ms ease;
+    }
+
+    .whatsapp-button:hover {
+        background: #ef4444;
+        transform: translateY(-2px);
+    }
+
+    .general-contact {
+        margin-top: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.5rem 1.75rem;
+        border-radius: 1.25rem;
+        background: #18181b;
+        border: 1px solid #27272a;
+    }
+
+    .general-contact h2,
+    .general-contact p {
+        margin: 0;
+    }
+
+    .general-contact h2 {
+        margin-bottom: 0.25rem;
+        font-size: 1.25rem;
+    }
+
+    .general-contact div > p:last-child {
+        color: #a1a1aa;
+    }
+
+    .general-contact a {
+        color: #ef4444;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-card {
+            grid-template-columns: 72px 1fr;
+        }
+
+        .whatsapp-button {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 560px) {
+        .contact-page {
+            padding: 3.5rem 1rem;
+        }
+
+        .contact-card {
+            grid-template-columns: 56px 1fr;
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+        }
+
+        .general-contact {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+</style>

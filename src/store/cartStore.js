@@ -12,7 +12,10 @@ const useCart = create((set, get) => ({
 
             cart: [
                 ...state.cart,
-                producto
+                {
+                    ...producto,
+                    cantidad: 1
+                }
             ]
 
         }));
@@ -44,7 +47,7 @@ const useCart = create((set, get) => ({
 
             (acc, item) =>
 
-                acc + Number(item.precio),
+                acc + Number(item.precio) * Number(item.cantidad || 1),
 
             0
 

@@ -6,23 +6,23 @@ import CheckoutModal from "./CheckoutModal.jsx";
 import ProductModal from "./ProductModal.jsx";
 
 import { useCart } from "../../store/cartStore";
+import { useProducts } from "../../store/useProducts";
 
 export default function ProductsCatalog() {
 
-    const [productos, setProductos] =
-        useState([]);
-
-    const [categorias, setCategorias] =
-        useState([]);
-
-    const [marcas, setMarcas] =
-        useState([]);
-
-    const [categoriaFiltro, setCategoriaFiltro] =
-        useState("");
-
-    const [marcaFiltro, setMarcaFiltro] =
-        useState("");
+    const {
+        productos,
+        categorias,
+        marcas,
+        categoriaFiltro,
+        marcaFiltro,
+        cargarProductos,
+        cargarCategorias,
+        cargarMarcas,
+        setCategoriaFiltro,
+        setMarcaFiltro,
+        limpiarFiltros
+    } = useProducts();
 
     const [openCart, setOpenCart] =
         useState(false);
@@ -47,57 +47,55 @@ export default function ProductsCatalog() {
     // CARGAR DATOS
 
     useEffect(() => {
+        cargarCategorias();
+        cargarMarcas();
 
-        fetch(
-            "http://127.0.0.1:8000/api/productos"
-        )
-            .then(res => res.json())
-            .then(data =>
-                setProductos(data)
-            );
+        const search = new URLSearchParams(
+            window.location.search
+        );
 
-        fetch(
-            "http://127.0.0.1:8000/api/categorias"
-        )
-            .then(res => res.json())
-            .then(data =>
-                setCategorias(data)
-            );
+        const categoriaId =
+            search.get("categoria_id") ||
+            search.get("categoria");
 
-        fetch(
-            "http://127.0.0.1:8000/api/marcas"
-        )
-            .then(res => res.json())
-            .then(data =>
-                setMarcas(data)
-            );
+        const marcaId =
+            search.get("marca_id") ||
+            search.get("marca");
 
+        if (categoriaId) {
+            setCategoriaFiltro(categoriaId);
+        }
+
+        if (marcaId) {
+            setMarcaFiltro(marcaId);
+        }
     }, []);
 
-    // FILTRAR PRODUCTOS
+    useEffect(() => {
+        let filtro = "";
 
-    const productosFiltrados =
-        productos.filter(producto => {
+        if (categoriaFiltro) {
+            filtro += `?categoria_id=${categoriaFiltro}`;
+        }
 
-            const categoriaOk =
-                categoriaFiltro === ""
-                ||
-                producto.categoria_id ==
-                categoriaFiltro;
+        if (marcaFiltro) {
+            filtro += filtro
+                ? `&marca_id=${marcaFiltro}`
+                : `?marca_id=${marcaFiltro}`;
+        }
 
-            const marcaOk =
-                marcaFiltro === ""
-                ||
-                producto.marca_id ==
-                marcaFiltro;
+        cargarProductos(filtro);
 
-            return categoriaOk && marcaOk;
-
-        });
+        if (categoriaFiltro || marcaFiltro) {
+            document.querySelector("#productos")?.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+    }, [categoriaFiltro, marcaFiltro]);
 
     return (
 
-        <section className="bg-zinc-950 min-h-screen text-white py-24">
+        <section id="productos" className="bg-zinc-950 min-h-screen text-white py-24">
 
             <div className="max-w-7xl mx-auto px-6">
 
@@ -201,7 +199,7 @@ export default function ProductsCatalog() {
 
                     {
 
-                        productosFiltrados.map(producto => (
+                        productos.map(producto => (
 
                             <div
                                 key={producto.id}
